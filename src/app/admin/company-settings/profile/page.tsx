@@ -1,7 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import prisma from "@/lib/prisma";
 import CompanyProfileForm from "@/components/company-profile-form";
 
@@ -48,15 +46,10 @@ const page = async () => {
   }
 
   return (
-    <div className="space-y-6 mt-12">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Company Profile</h1>
-          <p className="text-muted-foreground">Update your company profile</p>
-        </div>
-        <Button asChild variant={"outline"}>
-          <Link href={`/admin/company-settings`}>Back to settings</Link>
-        </Button>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold">Company Profile</h1>
+        <p className="text-muted-foreground">Update your company profile</p>
       </div>
       <CompanyProfileForm
         initialData={{

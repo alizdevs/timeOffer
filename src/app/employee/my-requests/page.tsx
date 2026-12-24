@@ -44,18 +44,14 @@ const page = async () => {
   });
 
   return (
-    <div className="space-y-8 mt-12">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div className="flex flex-col space-y-2">
           <h1 className="text-3xl font-bold">My Time Off Requests</h1>
           <p className="text-muted-foreground">
             View and manage your time off requests
           </p>
-          <Button variant="outline" asChild>
-          <Link href={"/employee"}>Back</Link>
-        </Button>
         </div>
-       
 
         <Button asChild>
           <Link href={"/employee/new-request"}>New Request</Link>

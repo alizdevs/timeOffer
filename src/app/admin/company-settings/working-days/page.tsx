@@ -1,6 +1,3 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import prisma from "@/lib/prisma";
@@ -46,17 +43,12 @@ const page = async () => {
   console.log(`initialWorkingDays`, initialWorkingDays);
 
   return (
-    <div className="space-y-6 mt-12">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Working Days</h1>
-          <p className="text-muted-foreground">
-            Configure your company&apos;s working days
-          </p>
-        </div>
-        <Button asChild variant={"outline"}>
-          <Link href="/admin/company-settings">Back to settings</Link>
-        </Button>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold">Working Days</h1>
+        <p className="text-muted-foreground">
+          Configure your company&apos;s working days
+        </p>
       </div>
       <CompanyWorkingDaysForm initialWorkingDays={initialWorkingDays} />
     </div>

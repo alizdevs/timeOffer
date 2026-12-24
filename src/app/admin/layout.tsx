@@ -1,5 +1,22 @@
-import MaxWidthWrapper from "@/components/common/MaxWidthWrapper"
-import { ThemeToggle } from "@/components/theme-toggle"
+import {
+  LayoutDashboard,
+  ClipboardList,
+  Users,
+  Wallet,
+  Ticket,
+  Settings,
+} from "lucide-react"
+import { DashboardShell } from "@/components/common/dashboard-shell"
+import type { DashboardNavItem } from "@/components/common/dashboard-nav"
+
+const navItems: DashboardNavItem[] = [
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/time-off-requests", label: "Time Off Requests", icon: ClipboardList },
+  { href: "/admin/employees", label: "Employees", icon: Users },
+  { href: "/admin/employees/allowance", label: "Allowances", icon: Wallet },
+  { href: "/admin/invitation-codes", label: "Invitation Codes", icon: Ticket },
+  { href: "/admin/company-settings", label: "Company Settings", icon: Settings },
+]
 
 export default function AdminLayout({
   children,
@@ -7,11 +24,8 @@ export default function AdminLayout({
   children: React.ReactNode
 }) {
   return (
-    <MaxWidthWrapper>
-      <div className="flex justify-end pt-4">
-        <ThemeToggle />
-      </div>
+    <DashboardShell items={navItems} homeHref="/admin" title="Admin">
       {children}
-    </MaxWidthWrapper>
+    </DashboardShell>
   )
 }

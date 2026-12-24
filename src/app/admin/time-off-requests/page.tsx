@@ -13,7 +13,7 @@ import {
 import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 const page = async () => {
   const { userId, sessionClaims } = await auth();
@@ -40,24 +40,18 @@ const page = async () => {
   });
 
   return (
-    <div className="space-y-8 mt-12">
+    <div className="space-y-8">
       <div className="flex flex-col space-y-2">
         <h1 className="text-3xl font-bold">Time Off Requests</h1>
         <p className="text-muted-foreground">View and manage all time off requests</p>
-        
       </div>
-      <Link href={'/admin' } className={
-          buttonVariants({
-            variant: 'outline'
-          })
-        } > Go back to dashboard</Link>
       <Card>
         <CardContent className="p-6">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Employee</TableHead>
-                <TableHead>Manager</TableHead>
+                <TableHead>Dates</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Approved By</TableHead>

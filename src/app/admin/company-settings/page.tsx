@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -66,15 +65,10 @@ const page = async () => {
   ];
 
   return (
-    <div className="space-y-8 mt-12">
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col space-y-2">
-          <h1 className="text-3xl font-bold">Company Settings</h1>
-          <p className="text-muted-foreground">Manage settings for {companyName}</p>
-        </div>
-        <Button asChild variant={"outline"}>
-          <Link href={"/admin"}>Back to dashboard</Link>
-        </Button>
+    <div className="space-y-8">
+      <div className="flex flex-col space-y-2">
+        <h1 className="text-3xl font-bold">Company Settings</h1>
+        <p className="text-muted-foreground">Manage settings for {companyName}</p>
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {data?.map((item) => {

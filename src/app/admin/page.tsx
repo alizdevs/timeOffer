@@ -98,7 +98,7 @@ export default async  function Admin() {
 
 
   return (
-    <div className="space-y-8 mt-12">
+    <div className="space-y-8">
     <div className="flex flex-col space-y-2">
       <h1 className="text-3xl font-bold">{companyName} Dashboard</h1>
       <p className="text-muted-foreground">Manage your company and employees</p>

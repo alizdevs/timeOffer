@@ -1,5 +1,12 @@
-import MaxWidthWrapper from "@/components/common/MaxWidthWrapper"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { LayoutDashboard, FilePlus, ListChecks } from "lucide-react"
+import { DashboardShell } from "@/components/common/dashboard-shell"
+import type { DashboardNavItem } from "@/components/common/dashboard-nav"
+
+const navItems: DashboardNavItem[] = [
+  { href: "/employee", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/employee/new-request", label: "New Request", icon: FilePlus },
+  { href: "/employee/my-requests", label: "My Requests", icon: ListChecks },
+]
 
 export default function EmployeeLayout({
   children,
@@ -7,11 +14,8 @@ export default function EmployeeLayout({
   children: React.ReactNode
 }) {
   return (
-    <MaxWidthWrapper>
-      <div className="flex justify-end pt-4">
-        <ThemeToggle />
-      </div>
+    <DashboardShell items={navItems} homeHref="/employee" title="Employee">
       {children}
-    </MaxWidthWrapper>
+    </DashboardShell>
   )
 }

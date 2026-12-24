@@ -52,7 +52,7 @@ const page = async () => {
   }); // Fetch all employees in the same company as the user
 
   return (
-    <div className="space-y-8 mt-12">
+    <div className="space-y-8">
       <div className="flex flex-col space-y-6">
         <div className="flex flex-col space-y-2">
           <h1 className="text-3xl font-bold">Holiday allowance management</h1>

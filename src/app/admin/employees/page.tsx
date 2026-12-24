@@ -44,16 +44,11 @@ const Page = async () => {
   });
 
   return (
-    <div className="space-y-8 mt-12">
+    <div className="space-y-8">
       <div className="flex flex-col space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex flex-col space-y-2">
-            <h1 className="text-3xl font-bold">Employees</h1>
-            <p className="text-muted-foreground">Manage employee accounts</p>
-          </div>
-          <Button asChild variant="outline">
-            <Link href="/admin">Back to Dashboard</Link>
-          </Button>
+        <div className="flex flex-col space-y-2">
+          <h1 className="text-3xl font-bold">Employees</h1>
+          <p className="text-muted-foreground">Manage employee accounts</p>
         </div>
         <Card>
           <CardContent>

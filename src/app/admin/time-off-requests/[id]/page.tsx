@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect, notFound } from "next/navigation";
-import { formatDate, calculateDays } from "@/lib/utils";
+import { cn, formatDate, calculateDays } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -60,13 +60,15 @@ const page = async ({
   const daysCount = calculateDays(request.startDate, request.endDate);
 
   return (
-    <div className="space-y-8 mt-12">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div className="flex flex-col space-y-2">
-          <Link href="/admin/time-off-requests" className={buttonVariants({
-            variant: 'outline'
-            
-          })}>Back to Time Off Requests</Link>
+          <Link
+            href="/admin/time-off-requests"
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-fit")}
+          >
+            Back to Time Off Requests
+          </Link>
           <h1 className="text-3xl font-bold">Time off request details</h1>
         </div>
         {request.status === "PENDING" && <ApproveRejectButtons id={id} />}
@@ -81,20 +83,22 @@ const page = async ({
           </div>
           <div className="px-6 pb-4">
             <dl className="grid grid-cols-2 gap-4">
-              <dt className="text-sm font-medium text-muted-foreground">Status</dt>
-              <dd>
-                <Badge
-                  variant={
-                    request.status === "PENDING"
-                      ? "secondary"
-                      : request.status === "APPROVED"
-                      ? "default"
-                      : "destructive"
-                  }
-                >
-                  {request.status.charAt(0) + request.status.charAt(1)}
-                </Badge>
-              </dd>
+              <div className="space-y-1">
+                <dt className="text-sm font-medium text-muted-foreground">Status</dt>
+                <dd>
+                  <Badge
+                    variant={
+                      request.status === "PENDING"
+                        ? "secondary"
+                        : request.status === "APPROVED"
+                        ? "default"
+                        : "destructive"
+                    }
+                  >
+                    {request.status.charAt(0) + request.status.slice(1).toLowerCase()}
+                  </Badge>
+                </dd>
+              </div>
               <div className="space-y-1">
                 <dt className="text-sm font-medium text-muted-foreground">Type</dt>
                 <dd>{request.type}</dd>
