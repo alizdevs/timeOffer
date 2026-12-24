@@ -1,16 +1,16 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, type LucideIcon } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
 export interface DashboardNavItem {
   href: string
   label: string
-  icon: LucideIcon
+  icon: ReactNode
 }
 
 function isActive(pathname: string, href: string) {
@@ -38,7 +38,7 @@ export function DashboardSidebarNav({ items }: { items: DashboardNavItem[] }) {
                 : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             )}
           >
-            <item.icon className="h-4 w-4 shrink-0" />
+            {item.icon}
             {item.label}
           </Link>
         )
@@ -98,7 +98,7 @@ export function DashboardMobileNav({ items }: { items: DashboardNavItem[] }) {
                       : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   )}
                 >
-                  <item.icon className="h-4 w-4 shrink-0" />
+                  {item.icon}
                   {item.label}
                 </Link>
               )
