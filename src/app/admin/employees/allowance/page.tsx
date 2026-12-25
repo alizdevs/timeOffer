@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/table";
 import prisma from "@/lib/prisma";
 import AllowanceForm from "@/components/allowance-form";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 
 const page = async () => {
@@ -57,6 +59,12 @@ const page = async () => {
         <div className="flex flex-col space-y-2">
           <h1 className="text-3xl font-bold">Holiday allowance management</h1>
           <p className="text-muted-foreground">Manage employee holiday allowances</p>
+          <Button asChild>
+            <Link href="/admin/employees">
+            Back
+            </Link>
+            
+          </Button>
         </div>
         <Card>
           <CardContent className="p-6">

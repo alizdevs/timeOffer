@@ -117,7 +117,7 @@ export default function Home() {
                   </SignedOut>
                   <SignedIn>
                     <Button size="lg" className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg shadow-indigo-500/25 group" asChild>
-                      <Link href="/employee">
+                      <Link href="/admin">
                         Go to Dashboard
                         <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                       </Link>
