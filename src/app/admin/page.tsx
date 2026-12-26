@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
+import { Sparkles } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -34,7 +35,7 @@ export default async  function Admin() {
   })
 
   if(!adminUser) {
-    redirect('/onboarding')
+    redirect('/employee')
   }
 
   const companyId = adminUser.companyId;
@@ -99,9 +100,22 @@ export default async  function Admin() {
 
   return (
     <div className="space-y-8 mt-12">
-    <div className="flex flex-col space-y-2">
-      <h1 className="text-3xl font-bold">{companyName} Dashboard</h1>
+    <div className="flex flex-row justify-between items-center space-y-2">
+   <div className="flex flex-col space-y-2">
+       <h1 className="text-3xl font-bold">{companyName} Dashboard</h1>
       <p className="text-muted-foreground">Manage your company and employees</p>
+   </div>
+   <div>
+  <Button asChild size={'lg'}>
+  
+   
+      <Link href="/admin/ai">
+       <Sparkles className="mr-2 h-4 w-4" />
+       Admin AI Assistant
+       </Link>
+     
+  </Button>
+   </div>
     </div>
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {data?.map((item) => {

@@ -105,10 +105,10 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
 
     // Protect admin routes
     if (isAdminRoute(req)) {
-
+        
         if (role !== "ADMIN") {
             return NextResponse.redirect(
-                new URL("/", req.url)
+                new URL("/employee", req.url)
             )
         }
 
